@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Success Story | Socio Engineering Technologies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .detail-card{border-radius:24px;overflow:hidden;}
+  .detail-img{height:320px;overflow:hidden;}
+  .detail-img img{width:100%;height:100%;object-fit:cover;}
+  .detail-body{padding:40px;max-width:760px;margin:0 auto;}
+  .detail-body h1{margin:0 0 8px;font-size:clamp(24px,3.2vw,34px);}
+  .story-date{font-size:12.5px;color:var(--muted);margin-bottom:24px;}
+  .story-subtitle{font-weight:600;color:var(--red);margin-bottom:20px;font-size:15px;}
+  .story-body p{color:var(--muted);font-size:15.5px;line-height:1.75;margin-bottom:18px;}
+  .story-quote{font-family:'Space Grotesk',sans-serif;font-size:19px;font-style:italic;color:var(--ink);line-height:1.7;margin-bottom:24px;}
+  .story-author{font-weight:700;color:var(--ink);}
+  .story-author-role{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:2px;}
+  .back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);margin-bottom:24px;}
+  .back-link:hover{color:var(--red);}
+</style>
+</head>
+<body data-page="our-work.html">
+
+<div class="field"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div id="cursor-ring"></div>
+<div id="cursor-dot"></div>
+
+<header id="site-header"></header>
+
+<section class="tight">
+  <div class="wrap">
+    <a href="success-stories.html" class="back-link">&larr; Back to Success Stories</a>
+    <div id="story-detail"></div>
+  </div>
+</section>
+
+<div class="ctaband glass reveal">
+  <h2>Want a success story like this?</h2>
+  <p>Tell us what you're building and our team will get back to you promptly.</p>
+  <a href="contact.html" class="btn btn-primary magnetic">Start a Project</a>
+</div>
+
+<footer id="site-footer"></footer>
+
+<script src="assets/app.js"></script>
+<script>
+  (function renderStoryDetail(){
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get('slug');
+    const mount = document.getElementById('story-detail');
+    const story = (window.SUCCESS_STORIES || []).find(s => s.slug === slug);
+
+    if(!story){
+      mount.innerHTML = `<div class="empty-state glass">
+        <div class="icon">🔍</div>
+        <h3>Story not found</h3>
+        <p>This success story may have moved. Browse the full list instead.</p>
+        <a href="success-stories.html" class="btn btn-primary magnetic">View All Success Stories</a>
+      </div>`;
+      return;
+    }
+
+    document.title = story.title + " | Socio Engineering Technologies";
+
+    let bodyHtml = '';
+    if(story.quote){
+      bodyHtml += `<p class="story-quote">&ldquo;${story.quote}&rdquo;</p>`;
+      if(story.author){
+        bodyHtml += `<p><span class="story-author">${story.author}</span>${story.authorRole ? `<span class="story-author-role">${story.authorRole}</span>` : ''}</p>`;
+      }
+    }
+    if(story.paragraphs){
+      bodyHtml += story.paragraphs.map(p=>`<p>${p}</p>`).join('');
+    }
+
+    mount.innerHTML = `
+      <div class="detail-card glass reveal in">
+        <div class="detail-img"><img src="${story.image}" alt="${story.title}"></div>
+        <div class="detail-body">
+          <h1>${story.title}</h1>
+          ${story.date ? `<div class="story-date">${story.date}</div>` : ''}
+          ${story.subtitle ? `<div class="story-subtitle">${story.subtitle}</div>` : ''}
+          <div class="story-body">${bodyHtml}</div>
+        </div>
+      </div>`;
+  })();
+</script>
+</body>
+</html>

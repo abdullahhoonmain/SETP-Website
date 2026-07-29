@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News &amp; Updates | Socio Engineering Technologies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .proj-table-card{border-radius:20px;overflow:hidden;padding:0;}
+  .proj-table-head{background:linear-gradient(120deg,var(--red),var(--red-soft));padding:16px 22px;}
+  .proj-table-head span{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;color:#fff;letter-spacing:.02em;}
+  .proj-table-card .table-wrap{border-radius:0;}
+  table.proj-table{font-size:13px;width:100%;table-layout:fixed;}
+  table.proj-table thead th{background:rgba(237,28,36,0.06);color:var(--ink);font-weight:700;font-size:11px;white-space:nowrap;}
+  table.proj-table td, table.proj-table th{padding:12px 14px;vertical-align:middle;}
+  table.proj-table .col-num{width:32px;}
+  table.proj-table th:nth-child(2), table.proj-table td:nth-child(2){width:260px;}
+  table.proj-table .col-value{width:110px;}
+  table.proj-table .col-duration{width:120px;}
+  table.proj-table .col-status{width:96px;}
+  table.proj-table .col-toggle{width:34px;}
+  table.proj-table tbody tr.proj-row{cursor:none;transition:background .2s;}
+  table.proj-table tbody tr.proj-row:nth-child(4n+1){background:rgba(120,130,160,0.05);}
+  table.proj-table tbody tr.proj-row:hover{background:rgba(237,28,36,0.06);}
+  .row-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--red-soft));color:#fff;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;}
+  .proj-title{font-weight:600;color:var(--ink);}
+  .proj-sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:2px;}
+  .proj-value{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--red);white-space:nowrap;font-size:12.5px;}
+  .proj-value.muted{color:var(--muted);font-weight:400;}
+  .proj-toggle{width:22px;height:22px;border-radius:50%;border:1px solid var(--glass-border);background:transparent;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:transform .25s, color .2s, border-color .2s;cursor:none;}
+  .proj-toggle svg{transition:transform .25s;}
+  tr.proj-row.expanded .proj-toggle{color:var(--red);border-color:var(--red);}
+  tr.proj-row.expanded .proj-toggle svg{transform:rotate(180deg);}
+  tr.proj-detail{display:none;}
+  tr.proj-detail.open{display:table-row;}
+  tr.proj-detail td{padding:0 20px 18px 52px;background:rgba(237,28,36,0.03);}
+  .proj-points{margin:0;padding-left:16px;color:var(--muted);font-size:13px;}
+  .proj-points li{margin-bottom:5px;line-height:1.5;}
+  .proj-points li:last-child{margin-bottom:0;}
+  @media(max-width:760px){
+    table.proj-table{table-layout:auto;}
+    table.proj-table .col-value, table.proj-table .col-duration{white-space:normal;}
+  }
+</style>
+</head>
+<body data-page="news.html">
+
+<div class="field"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div id="cursor-ring"></div>
+<div id="cursor-dot"></div>
+
+<header id="site-header"></header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">Home</a> / News &amp; Updates</div>
+    <div class="eyebrow">Latest</div>
+    <h1>News &amp; <span class="grad">Updates</span></h1>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Track Record</div>
+      <h2>Projects Delivering Impact Across Pakistan</h2>
+      <p>From nationwide Certiport testing infrastructure to national skills-development programs, here's a snapshot of the assignments SET Pakistan is currently running and has recently delivered. Tap a row for the full scope of work.</p>
+    </div>
+
+    <div class="proj-table-card glass reveal">
+      <div class="proj-table-head"><span>SET Projects</span></div>
+      <div class="table-wrap">
+        <table class="proj-table" id="proj-table">
+          <thead>
+            <tr>
+              <th class="col-num"></th>
+              <th>Assignment</th>
+              <th class="col-value">Value</th>
+              <th class="col-duration">Duration</th>
+              <th class="col-status">Status</th>
+              <th class="col-toggle"></th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <tr class="proj-row" data-target="d1">
+              <td><span class="row-num">1</span></td>
+              <td><span class="proj-title">International Accreditation &amp; Certification in Digital and High-Tech Sector</span><span class="proj-sub">British Council &middot; Islamabad, Pakistan</span></td>
+              <td class="proj-value">300 Million</td>
+              <td>Mar 10, 2026</td>
+              <td><span class="badge open">Ongoing</span></td>
+              <td><button class="proj-toggle" aria-label="Expand details"><svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+            <tr class="proj-detail" id="d1"><td colspan="6"><ul class="proj-points">
+              <li>Focus on in-demand skills like IT, freelancing, e-commerce, and financial literacy</li>
+              <li>Emphasis on employability, self-reliance, and economic participation</li>
+              <li>Special support for female participants through safe learning spaces and mentorship</li>
+            </ul></td></tr>
+
+            <tr class="proj-row" data-target="d2">
+              <td><span class="row-num">2</span></td>
+              <td><span class="proj-title">Certiport Testing Centers, Vouchers &amp; Practice Exams</span><span class="proj-sub">ICAP &middot; Karachi, Pakistan</span></td>
+              <td class="proj-value">30M / Year</td>
+              <td>Oct 10, 2025</td>
+              <td><span class="badge open">Ongoing</span></td>
+              <td><button class="proj-toggle" aria-label="Expand details"><svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+            <tr class="proj-detail" id="d2"><td colspan="6"><ul class="proj-points">
+              <li>Setup of Certiport-authorized testing centers</li>
+              <li>Procurement of certification vouchers for students and educators</li>
+              <li>Provision of official practice exams for exam preparation</li>
+            </ul></td></tr>
+
+            <tr class="proj-row" data-target="d3">
+              <td><span class="row-num">3</span></td>
+              <td><span class="proj-title">Public School Reorganization Program (PSRP) II</span><span class="proj-sub">Punjab Education Foundation (PEF) &middot; Lahore, Pakistan</span></td>
+              <td class="proj-value">62M / yearly</td>
+              <td>Jul 2025 &ndash; Present</td>
+              <td><span class="badge open">Ongoing</span></td>
+              <td><button class="proj-toggle" aria-label="Expand details"><svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+            <tr class="proj-detail" id="d3"><td colspan="6"><ul class="proj-points">
+              <li>Study of blended learning models to improve student outcomes</li>
+              <li>Assessment of scalable teacher training and professional development strategies</li>
+              <li>Identification of affordable EdTech tools for engagement and learning</li>
+              <li>Implementation of teacher training based on research findings</li>
+            </ul></td></tr>
+
+            <tr class="proj-row" data-target="d4">
+              <td><span class="row-num">4</span></td>
+              <td><span class="proj-title">Certiport Testing Centers, Vouchers &amp; Learning Material</span><span class="proj-sub">TEVTA Punjab &middot; Lahore, Pakistan</span></td>
+              <td class="proj-value">57.25 Million</td>
+              <td>Oct 28, 2024</td>
+              <td><span class="badge closed">Completed</span></td>
+              <td><button class="proj-toggle" aria-label="Expand details"><svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+            <tr class="proj-detail" id="d4"><td colspan="6"><ul class="proj-points">
+              <li>Setup of Certiport-authorized testing centers</li>
+              <li>Procurement of certification vouchers for students and educators</li>
+              <li>Provision of official learning materials for exam preparation</li>
+              <li>Expansion of access to globally recognized digital certifications</li>
+            </ul></td></tr>
+
+            <tr class="proj-row" data-target="d5">
+              <td><span class="row-num">5</span></td>
+              <td><span class="proj-title">Certiport Testing Centers, Vouchers &amp; Learning Material</span><span class="proj-sub">TEVTA Punjab &middot; Lahore, Pakistan</span></td>
+              <td class="proj-value">19.394 Million</td>
+              <td>May 24, 2024</td>
+              <td><span class="badge closed">Completed</span></td>
+              <td><button class="proj-toggle" aria-label="Expand details"><svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+            <tr class="proj-detail" id="d5"><td colspan="6"><ul class="proj-points">
+              <li>Setup of Certiport-authorized testing centers</li>
+              <li>Procurement of certification vouchers for students and educators</li>
+              <li>Provision of official learning materials for exam preparation</li>
+              <li>Expansion of access to globally recognized digital certifications</li>
+            </ul></td></tr>
+
+            <tr class="proj-row" data-target="d6">
+              <td><span class="row-num">6</span></td>
+              <td><span class="proj-title">Implementation &amp; Training of 82 Microsoft Office 365 Licenses</span><span class="proj-sub">TEVTA Punjab &middot; Lahore, Pakistan</span></td>
+              <td class="proj-value muted">&mdash;</td>
+              <td>Nov 3, 2020</td>
+              <td><span class="badge closed">Completed</span></td>
+              <td><button class="proj-toggle" aria-label="Expand details"><svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+            <tr class="proj-detail" id="d6"><td colspan="6"><ul class="proj-points">
+              <li>Provisioned and deployed 82 Microsoft Office 365 licenses, ensuring seamless integration across client systems</li>
+              <li>Delivered comprehensive user training on Outlook, Teams, Word, Excel and OneDrive</li>
+              <li>Focused on secure setup, user onboarding, and post-deployment support</li>
+            </ul></td></tr>
+
+            <tr class="proj-row" data-target="d7">
+              <td><span class="row-num">7</span></td>
+              <td><span class="proj-title">Prime Minister's Youth Skills Development Program</span><span class="proj-sub">NAVTTC &middot; Islamabad, Pakistan</span></td>
+              <td class="proj-value muted">&mdash;</td>
+              <td>Jan 1, 2025</td>
+              <td><span class="badge open">Ongoing</span></td>
+              <td><button class="proj-toggle" aria-label="Expand details"><svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+            <tr class="proj-detail" id="d7"><td colspan="6"><ul class="proj-points">
+              <li>Capacity building through vocational, digital, and entrepreneurial training for youth and women</li>
+              <li>Focus on in-demand skills like IT, freelancing, e-commerce, and financial literacy</li>
+              <li>Training delivered through community centres, schools, and online platforms</li>
+              <li>Special support for female participants through safe learning spaces and mentorship</li>
+            </ul></td></tr>
+
+            <tr class="proj-row" data-target="d8">
+              <td><span class="row-num">8</span></td>
+              <td><span class="proj-title">Certiport Exam Deployment Program</span><span class="proj-sub">The City School &middot; Pakistan</span></td>
+              <td class="proj-value muted">&mdash;</td>
+              <td>Jun 1, 2025</td>
+              <td><span class="badge open">Ongoing</span></td>
+              <td><button class="proj-toggle" aria-label="Expand details"><svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+            <tr class="proj-detail" id="d8"><td colspan="6"><ul class="proj-points">
+              <li>Setup and operation of Certiport Testing Centers to deliver internationally recognized digital skill certifications</li>
+              <li>Includes exam delivery, certification vouchers, and training resources</li>
+              <li>Aimed at enhancing youth employability and workforce readiness</li>
+            </ul></td></tr>
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight" style="border-top:1px solid var(--glass-border);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Latest</div>
+      <h2>Announcements &amp; Events</h2>
+    </div>
+    <div class="news-grid reveal">
+      <a href="https://www.linkedin.com/company/setpakistan/posts/?feedView=all" target="_blank" rel="noopener" class="news-card glass">
+        <div class="content">
+          <div class="date">2024</div>
+          <h4>SET Pakistan's Esports Partnership with Acer &amp; Intel at Bett 2024</h4>
+          <p>SET announced a dynamic esports partnership with Acer and Intel Software for Bett UK 2024, hosting a Rocket League tournament on Bett day 2 at London's ExCeL &mdash; bringing an electrifying esports experience to the show floor.</p>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/company/setpakistan/posts/?feedView=all" target="_blank" rel="noopener" class="news-card glass">
+        <div class="content">
+          <div class="date">2023</div>
+          <h4>SET at the Microsoft MCT Summit Pakistan 2023</h4>
+          <p>SET Pakistan attended the Microsoft MCT Summit Pakistan 2023, organised by MCT Regional Lead Usman Lodhi and Gulnaz Mushtaq, with Dr. Sonia Saleem and Dr. Jibran Ali Khan representing SET as members of the Microsoft Certified Trainer Network APAC.</p>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/company/setpakistan/posts/?feedView=all" target="_blank" rel="noopener" class="news-card glass">
+        <div class="content">
+          <div class="date">February 23, 2019</div>
+          <h4>Meet the SET Team at GESS Education Conference 2019</h4>
+          <p>Meet the SET Pakistan team at GESS 2019 Dubai at the World Trade Center from 26th&ndash;28th February and explore our innovative, interactive products &mdash; find us at Booth I20 (Promethean), E55 (ClassLink) or F30 (ELMO).</p>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/company/setpakistan/posts/?feedView=all" target="_blank" rel="noopener" class="news-card glass">
+        <div class="img-wrap"><img src="https://www.setpakistan.com/wp-content/uploads/2019/01/Bett-Post.jpg" alt=""></div>
+        <div class="content">
+          <div class="date">January 19, 2019</div>
+          <h4>BETT 2019</h4>
+          <p>Visit Promethean at Bett on Stand B98, London ExCel, Wednesday 23rd &ndash; Saturday 26th January 2019, to see the latest in interactive education technology.</p>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/company/setpakistan/posts/?feedView=all" target="_blank" rel="noopener" class="news-card glass">
+        <div class="content">
+          <div class="date">December 14, 2018</div>
+          <h4>ActivBoard 10 Touch 88&Prime; Demo</h4>
+          <p>A demonstration of the ActivBoard 10 Touch 88" with typical features using ActivInspire software, including the tablet-like experience enabled by ActivConnect G.</p>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/company/setpakistan/posts/?feedView=all" target="_blank" rel="noopener" class="news-card glass">
+        <div class="img-wrap"><img src="https://www.setpakistan.com/wp-content/uploads/2018/11/46741272_731037383941257_787385866065543168_n.jpg" alt=""></div>
+        <div class="content">
+          <div class="date">November 28, 2018</div>
+          <h4>Promethean Distributor Agreement 2019</h4>
+          <p>A proud moment for SET International: Jon McDermott (Head Promethean Middle East &amp; Asia) and Sonia Saleem (CEO, SET International) signed another distributor agreement for 2019.</p>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/company/setpakistan/posts/?feedView=all" target="_blank" rel="noopener" class="news-card glass">
+        <div class="img-wrap"><img src="https://www.setpakistan.com/wp-content/uploads/2018/11/45632375_549978445427513_906087204369989632_n.jpg" alt=""></div>
+        <div class="content">
+          <div class="date">November 7, 2018</div>
+          <h4>Launch Event of Promethean Innovation Hub at BEAM Schools System</h4>
+          <p>Our CEO Sonia Saleem, along with the SET International UAE team, attended the launch event of the Promethean Innovation Hub for the Creative Science Schools of Bukhatir.</p>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/company/setpakistan/posts/?feedView=all" target="_blank" rel="noopener" class="news-card glass">
+        <div class="img-wrap"><img src="https://www.setpakistan.com/wp-content/uploads/2018/11/20170326091813_70079.jpg" alt=""></div>
+        <div class="content">
+          <div class="date">November 6, 2018</div>
+          <h4>HD Abnormity LCD Screen</h4>
+          <p>LCD video wall HD abnormity screens with optional combinations, ideal for video conferencing, traffic control, fire command centres, and shopping centres.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="ctaband glass reveal">
+  <h2>Stay in the loop</h2>
+  <p>Follow SET Pakistan on social media for the latest product launches, events and success stories.</p>
+  <a href="contact.html" class="btn btn-primary magnetic">Get In Touch</a>
+</div>
+
+<footer id="site-footer"></footer>
+
+<script src="assets/app.js"></script>
+<script>
+  document.querySelectorAll('#proj-table .proj-row').forEach(row=>{
+    row.addEventListener('click', ()=>{
+      const detail = document.getElementById(row.dataset.target);
+      const isOpen = detail.classList.contains('open');
+      detail.classList.toggle('open', !isOpen);
+      row.classList.toggle('expanded', !isOpen);
+    });
+  });
+</script>
+</body>
+</html>
